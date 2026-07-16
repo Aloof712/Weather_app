@@ -8,10 +8,29 @@
 
 </head>
 <body>
-    <h1>Weather App</h1>
-    <input type="text" placeholder="Enter City">
+    <div class="container">
 
-    <button>Search</button>
+        <div class="weather-card">
+    
+             <h1>Weather App</h1>
+
+             <input type="text" 
+                 placeholder="Enter City" 
+                    id="cityInput">
+
+             <button id="searchBtn">
+                 Search
+            </button>
+
+    <div id="weatherResult">
+        <h2>City Name</h2>
+        <p>Temperature :</p>
+        <p>Humidity :</p>
+        <p>Wind Speed :</p>
+        <p>Condition :</p>
+    </div>
+        </div>
+    </div>
 
     <script src="script.js"></script>
     
