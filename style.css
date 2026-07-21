@@ -97,3 +97,13 @@ button:hover {
     margin: 10px 0;
 
 }
+
+#loading{
+
+    margin-top:20px;
+
+    font-weight:bold;
+
+    color:#2196F3;
+
+}

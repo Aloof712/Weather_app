@@ -1,6 +1,7 @@
 const cityInput = document.getElementById("cityInput");
 const searchBtn = document.getElementById("searchBtn");
 const weatherResult = document.getElementById("weatherResult");
+const loading = document.getElementById("loading");
 
 const apiKey = "68d341a0c2f441bc9a1155054262107 ";
 
@@ -16,12 +17,18 @@ searchBtn.addEventListener("click", async function () {
     const url = `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${city}`;
 
     try {
+        loading.textContent = "⏳ Loading weather...";
 
         const response = await fetch(url);
         const data = await response.json();
 
         if (data.error) {
-            weatherResult.innerHTML = `<p>${data.error.message}</p>`;
+            loading.textContent = "";
+
+            weatherResult.innerHTML = `
+            <h2>❌ City Not Found</h2>
+            <p>Please enter a valid city name.</p>
+        `;
             return;
         }
 
@@ -42,13 +49,13 @@ searchBtn.addEventListener("click", async function () {
 
         document.getElementById("wind").textContent =
             `🌬 Wind: ${data.current.wind_kph} km/h`;
+        loading.textContent = "";
 
 
     } catch (error) {
 
-        weatherResult.innerHTML =
-            "<p>Something went wrong. Please try again.</p>";
-
+        loading.textContent = "";
+        alert("Something went wrong!");
     }
 
 });
