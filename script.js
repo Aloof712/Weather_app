@@ -25,14 +25,24 @@ searchBtn.addEventListener("click", async function () {
             return;
         }
 
-        weatherResult.innerHTML = `
-            <h2>📍 ${data.location.name}, ${data.location.country}</h2>
-            <p>🌡 Temperature: ${data.current.temp_c} °C</p>
-            <p>💧 Humidity: ${data.current.humidity}%</p>
-            <p>🌬 Wind: ${data.current.wind_kph} km/h</p>
-            <p>☁ Condition: ${data.current.condition.text}</p>
-            <img src="https:${data.current.condition.icon}" alt="Weather Icon">
-        `;
+        document.getElementById("weatherIcon").src =
+            "https:" + data.current.condition.icon;
+
+        document.getElementById("cityName").textContent =
+            `${data.location.name}, ${data.location.country}`;
+
+        document.getElementById("temperature").textContent =
+            `${data.current.temp_c}°C`;
+
+        document.getElementById("condition").textContent =
+            data.current.condition.text;
+
+        document.getElementById("humidity").textContent =
+            `💧 Humidity: ${data.current.humidity}%`;
+
+        document.getElementById("wind").textContent =
+            `🌬 Wind: ${data.current.wind_kph} km/h`;
+
 
     } catch (error) {
 
